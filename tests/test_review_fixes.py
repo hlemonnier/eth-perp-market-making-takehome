@@ -910,7 +910,7 @@ def test_cli_allow_audit_errors_runs_backtest_with_explicit_override(monkeypatch
 
     monkeypatch.setattr(cli, "load_config", lambda _: _config())
     monkeypatch.setattr(cli, "load_market_data", lambda *_: _market_data())
-    monkeypatch.setattr(cli, "run_audit", lambda *_: bad_audit)
+    monkeypatch.setattr(cli, "run_audit_by_day", lambda *_: bad_audit)
     monkeypatch.setattr(cli, "write_audit_outputs", lambda *_: None)
     monkeypatch.setattr(cli, "write_outputs", lambda *_: None)
     monkeypatch.setattr(cli, "Simulator", DummySimulator)
