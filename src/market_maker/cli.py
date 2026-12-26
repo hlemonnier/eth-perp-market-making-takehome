@@ -10,7 +10,7 @@ import pandas as pd
 
 from market_maker.config import BacktestConfig, load_config
 from market_maker.data_audit import run_audit, run_audit_by_day, write_audit_outputs
-from market_maker.data_loader import load_market_data, load_market_data_sample
+from market_maker.data_loader import MissingLFSDataError, load_market_data, load_market_data_sample
 from market_maker.reporting import round_trip_diagnostics, round_trip_summary, write_outputs
 from market_maker.simulator import Simulator
 
@@ -659,7 +659,10 @@ def _normalize_suite_size(value: str) -> str:
 
 
 def main() -> None:
-    run_command(parse_args())
+    try:
+        run_command(parse_args())
+    except MissingLFSDataError as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 if __name__ == "__main__":

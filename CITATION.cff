@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this repository and record the commit you used."
+type: software
+title: "ETH perpetual market-making backtest"
+authors:
+  - family-names: Lemonnier
+    given-names: Hugo
+repository-code: "https://github.com/hlemonnier/eth-perp-market-making-takehome"
+keywords:
+  - limit order book
+  - market making
+  - execution simulation

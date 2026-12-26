@@ -12,3 +12,6 @@ __pycache__/
 
 # Private review notes
 docs/second_pass_review_private.md
+
+# Local reproductions, separate from the published reports
+outputs/

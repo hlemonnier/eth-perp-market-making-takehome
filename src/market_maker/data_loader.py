@@ -42,9 +42,20 @@ def validate_columns(df: pd.DataFrame, required: list[str], label: str) -> None:
         raise ValueError(f"{label} missing required columns: {missing}")
 
 
+class MissingLFSDataError(ValueError):
+    """The checkout contains a Git LFS pointer in place of a data file."""
+
+
 def _load_daily_file(path: Path, required: list[str], label: str, day: str, max_rows: int | None = None) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(path)
+    if path.stat().st_size < 1024:
+        with path.open("rb") as stream:
+            if stream.readline(100).rstrip() == b"version https://git-lfs.github.com/spec/v1":
+                raise MissingLFSDataError(
+                    f"{path} is a Git LFS pointer. Install Git LFS, then run "
+                    "'git lfs install' and 'git lfs pull' in the repository before retrying."
+                )
     df = pd.read_parquet(path)
     if max_rows is not None:
         df = df.head(max_rows)
