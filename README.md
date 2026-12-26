@@ -36,6 +36,16 @@ mm-backtest audit --output-dir outputs/audit
 mm-backtest backtest --output-dir outputs/baseline
 ```
 
+**Which result should I expect?** The [archive](reports/full/baseline/summary.csv) predates a change to quote cancellation. The newer simulator cancels a resting quote when its price no longer covers the required edge. On the same three days, both versions filled five orders. The last sale moved up one tick from the price in the [archived fills](reports/full/baseline/fills.csv).
+
+| USD | [Archived code](https://github.com/hlemonnier/eth-perp-market-making-takehome/tree/8fa66ae7b731452c254be25b27d01a160eb38bcf) | [Replay code](https://github.com/hlemonnier/eth-perp-market-making-takehome/tree/01613807ea45726f7e6208e80dafc75a28700035) |
+| --- | ---: | ---: |
+| Last sale | 2143.30 | 2143.40 |
+| Closing P&L | 13.1759 | 13.1841 |
+| After closing inventory | 13.1644 | 13.1726 |
+
+Compare your run with the [replay summary](reports/baseline-0161380/summary.csv) and [five fills](reports/baseline-0161380/fills.csv). Both columns use the default settings and all three days in one continuous run. The replay used disk-backed arrays for the order books.
+
 Read forced-flat profit alongside the number of fills, inventory exposure and post-fill price moves. The [fill model comparison](reports/full/fill_model_comparison.csv) and [event ordering check](reports/full/event_ordering_sensitivity.csv) show how the assumptions affect the result.
 
 ## Simulator Design
